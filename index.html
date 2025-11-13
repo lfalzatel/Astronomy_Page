@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Escape del Agujero Negro - Simulación Interactiva</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="stars" id="stars"></div>
+    
+    <div class="container">
+        <header>
+            <h1>¿Es Posible Escapar de un Agujero Negro?</h1>
+            <p class="subtitle">Explora la física de los agujeros negros y simula un escape</p>
+        </header>
+
+        <div class="section">
+            <h2>¿Qué es un Agujero Negro?</h2>
+            <div class="info-grid">
+                <div class="info-card">
+                    <h3>Definición</h3>
+                    <p>Un agujero negro es una región del espacio-tiempo donde la gravedad es tan fuerte que nada, ni siquiera la luz, puede escapar una vez que cruza el horizonte de eventos.</p>
+                </div>
+                <div class="info-card">
+                    <h3>Horizonte de Eventos</h3>
+                    <p>Es el punto de no retorno alrededor de un agujero negro. Una vez que algo cruza esta frontera, está condenado a caer hacia la singularidad.</p>
+                </div>
+                <div class="info-card">
+                    <h3>Singularidad</h3>
+                    <p>El centro del agujero negro donde la densidad se vuelve infinita y las leyes de la física tal como las conocemos dejan de aplicarse.</p>
+                </div>
+                <div class="info-card">
+                    <h3>Radiación de Hawking</h3>
+                    <p>Teoría propuesta por Stephen Hawking que sugiere que los agujeros negros emiten radiación y eventualmente se evaporan.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Simulación de Escape</h2>
+            <div class="simulation-container">
+                <div class="black-hole" id="blackHole"></div>
+                <div class="spaceship" id="spaceship"></div>
+                
+                <div class="controls">
+                    <button class="btn" onclick="attemptEscape()">Intentar Escape</button>
+                    <button class="btn" onclick="resetSimulation()">Reiniciar</button>
+                </div>
+                
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                
+                <div class="status" id="status">
+                    Haz clic en "Intentar Escape" para comenzar la simulación
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Métodos Teóricos de Escape</h2>
+            <div class="info-grid">
+                <div class="info-card">
+                    <h3>Velocidad de Escape</h3>
+                    <p>Para escapar de un agujero negro, necesitarías viajar más rápido que la velocidad de la luz, lo cual es físicamente imposible según la relatividad especial.</p>
+                </div>
+                <div class="info-card">
+                    <h3>Agujeros de Gusano</h3>
+                    <p>Hipotéticos túneles en el espacio-tiempo que podrían conectar regiones distantes del universo, pero su existencia es altamente especulativa.</p>
+                </div>
+                <div class="info-card">
+                    <h3>Paradoja de la Información</h3>
+                    <p>Un problema fundamental en la física teórica sobre si la información que cae en un agujero negro se destruye o se conserva.</p>
+                </div>
+                <div class="info-card">
+                    <h3>Efectos Cuánticos</h3>
+                    <p>La mecánica cuántica podría ofrecer algunas posibilidades teóricas, pero aún no comprendemos completamente estos efectos.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Prueba tus Conocimientos</h2>
+            <div class="quiz-container" id="quizContainer">
+                <div class="quiz-question" id="quizQuestion">
+                    ¿Cuál es la velocidad mínima necesaria para escapar de un agujero negro?
+                </div>
+                <div class="quiz-options" id="quizOptions">
+                    <div class="quiz-option" onclick="selectAnswer(this, false)">
+                        La velocidad del sonido
+                    </div>
+                    <div class="quiz-option" onclick="selectAnswer(this, false)">
+                        11.2 km/s (velocidad de escape de la Tierra)
+                    </div>
+                    <div class="quiz-option" onclick="selectAnswer(this, true)">
+                        Mayor que la velocidad de la luz (imposible)
+                    </div>
+                    <div class="quiz-option" onclick="selectAnswer(this, false)">
+                        100,000 km/s
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Crear estrellas de fondo
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            const numStars = 100;
+            
+            for (let i = 0; i < numStars; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.width = Math.random() * 3 + 1 + 'px';
+                star.style.height = star.style.width;
+                star.style.animationDelay = Math.random() * 2 + 's';
+                starsContainer.appendChild(star);
+            }
+        }
+
+        // Variables de simulación
+        let escapeAttempts = 0;
+        let isEscaping = false;
+
+        // Función de escape
+        function attemptEscape() {
+            if (isEscaping) return;
+            
+            isEscaping = true;
+            escapeAttempts++;
+            
+            const spaceship = document.getElementById('spaceship');
+            const status = document.getElementById('status');
+            const progressFill = document.getElementById('progressFill');
+            
+            // Resetear clases
+            spaceship.classList.remove('escaping');
+            status.className = 'status warning';
+            status.textContent = 'Calculando trayectoria de escape...';
+            
+            // Simular progreso
+            let progress = 0;
+            const progressInterval = setInterval(() => {
+                progress += Math.random() * 15;
+                progressFill.style.width = Math.min(progress, 100) + '%';
+                
+                if (progress >= 100) {
+                    clearInterval(progressInterval);
+                    determineEscapeOutcome();
+                }
+            }, 200);
+        }
+
+        function determineEscapeOutcome() {
+            const spaceship = document.getElementById('spaceship');
+            const status = document.getElementById('status');
+            
+            // Probabilidad de escape basada en intentos (muy baja)
+            const escapeChance = Math.random();
+            const successThreshold = 0.1; // 10% de probabilidad
+            
+            setTimeout(() => {
+                if (escapeChance < successThreshold) {
+                    // Escape exitoso (muy raro)
+                    spaceship.classList.add('escaping');
+                    status.className = 'status success';
+                    status.textContent = '¡Increíble! Has logrado escapar usando efectos cuánticos teóricos. Intento #' + escapeAttempts;
+                    
+                    setTimeout(() => {
+                        status.textContent += ' - En la realidad, esto sería imposible según nuestro entendimiento actual de la física.';
+                    }, 3000);
+                } else {
+                    // Fallo (más común)
+                    status.className = 'status danger';
+                    const failureMessages = [
+                        'La gravedad es demasiado fuerte. La nave ha sido absorbida por el agujero negro.',
+                        'No hay suficiente energía para superar la velocidad de la luz.',
+                        'El horizonte de eventos ha sido cruzado. No hay retorno posible.',
+                        'Los efectos de marea han destruido la nave espacial.',
+                        'La distorsión del espacio-tiempo impide el escape.'
+                    ];
+                    status.textContent = failureMessages[Math.floor(Math.random() * failureMessages.length)] + ' Intento #' + escapeAttempts;
+                }
+                
+                isEscaping = false;
+            }, 1000);
+        }
+
+        function resetSimulation() {
+            const spaceship = document.getElementById('spaceship');
+            const status = document.getElementById('status');
+            const progressFill = document.getElementById('progressFill');
+            
+            spaceship.classList.remove('escaping');
+            status.className = 'status';
+            status.textContent = 'Simulación reiniciada. Haz clic en "Intentar Escape" para comenzar.';
+            progressFill.style.width = '0%';
+            isEscaping = false;
+        }
+
+        // Sistema de quiz
+        const quizQuestions = [
+            {
+                question: "¿Cuál es la velocidad mínima necesaria para escapar de un agujero negro?",
+                options: [
+                    "La velocidad del sonido",
+                    "11.2 km/s (velocidad de escape de la Tierra)",
+                    "Mayor que la velocidad de la luz (imposible)",
+                    "100,000 km/s"
+                ],
+                correct: 2
+            },
+            {
+                question: "¿Qué es el horizonte de eventos?",
+                options: [
+                    "El centro del agujero negro",
+                    "El punto de no retorno alrededor del agujero negro",
+                    "La superficie visible del agujero negro",
+                    "La distancia máxima de influencia gravitacional"
+                ],
+                correct: 1
+            },
+            {
+                question: "¿Quién propuso la teoría de la radiación de los agujeros negros?",
+                options: [
+                    "Albert Einstein",
+                    "Isaac Newton",
+                    "Stephen Hawking",
+                    "Carl Sagan"
+                ],
+                correct: 2
+            }
+        ];
+
+        let currentQuizIndex = 0;
+
+        function selectAnswer(element, isCorrect) {
+            const options = document.querySelectorAll('.quiz-option');
+            options.forEach(option => {
+                option.style.pointerEvents = 'none';
+                if (option === element) {
+                    option.classList.add(isCorrect ? 'correct' : 'incorrect');
+                } else if (option.textContent.trim() === quizQuestions[currentQuizIndex].options[quizQuestions[currentQuizIndex].correct]) {
+                    option.classList.add('correct');
+                }
+            });
+
+            setTimeout(() => {
+                nextQuestion();
+            }, 2000);
+        }
+
+        function nextQuestion() {
+            currentQuizIndex = (currentQuizIndex + 1) % quizQuestions.length;
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            const question = quizQuestions[currentQuizIndex];
+            document.getElementById('quizQuestion').textContent = question.question;
+            
+            const optionsContainer = document.getElementById('quizOptions');
+            optionsContainer.innerHTML = '';
+            
+            question.options.forEach((option, index) => {
+                const optionElement = document.createElement('div');
+                optionElement.className = 'quiz-option';
+                optionElement.textContent = option;
+                optionElement.onclick = () => selectAnswer(optionElement, index === question.correct);
+                optionsContainer.appendChild(optionElement);
+            });
+        }
+
+        // Inicializar la página
+        document.addEventListener('DOMContentLoaded', function() {
+            createStars();
+            loadQuestion();
+        });
+    </script>
+</body>
+</html>
